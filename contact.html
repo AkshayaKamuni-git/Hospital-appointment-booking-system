@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="header"><h1>Contact Us</h1></div>
+
+<div class="container">
+<form onsubmit="msg(event)">
+    <input type="text" placeholder="Name" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Message" required></textarea>
+    <input type="submit" value="Send">
+</form>
+</div>
+
+<script>
+function msg(e){
+    e.preventDefault();
+    alert("Message sent successfully");
+}
+</script>
+
+</body>
+</html>

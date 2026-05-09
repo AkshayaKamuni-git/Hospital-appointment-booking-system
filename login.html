@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Login</h2>
+
+<form onsubmit="login(event)">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input type="submit" value="Login">
+</form>
+
+</div>
+
+<script>
+function login(e){
+e.preventDefault();
+
+fetch("http://localhost:5000/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+email:email.value,
+password:password.value
+})
+})
+.then(r=>r.json())
+.then(d=>{
+if(d.success){
+
+// ✅ FIX: store BOTH correctly
+localStorage.setItem("userEmail", d.user.email);
+localStorage.setItem("userName", d.user.name);
+
+window.location.href="dashboard.html";
+
+} else {
+alert("Invalid login");
+}
+});
+}
+</script>
+
+</body>
+</html>

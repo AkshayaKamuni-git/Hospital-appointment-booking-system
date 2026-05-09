@@ -1,0 +1,129 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Roboto, Arial;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(255,255,255,0.8),rgba(255,255,255,0.8)),
+    url("../images/bg.png.png");
+    background-size:cover;
+}
+
+/* TITLE */
+.page-title{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin:30px;
+}
+
+.page-title .plus{
+    font-size:60px;
+    color:red;
+}
+
+.page-title h1{
+    color:#0b3c91;
+}
+
+/* NAV */
+.nav{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.nav a{
+    background:#0077cc;
+    color:white;
+    padding:8px 15px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    border:3px solid #0077cc;
+}
+
+/* INPUT */
+input,select,textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+/* BUTTON */
+button,input[type="submit"]{
+    width:160px;
+    padding:8px;
+    background:#2f6fe4;
+    color:white;
+    border:none;
+    border-radius:6px;
+    display:block;
+    margin:10px auto;
+}
+
+/* DASHBOARD FIX */
+.dashboard-body{
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    height:100vh;
+    background:#0077cc;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+}
+
+.sidebar h2{
+    color:white;
+    text-align:center;
+}
+
+.sidebar a{
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+/* MAIN */
+.main-content{
+    margin-left:240px;
+    padding:20px;
+    width:calc(100% - 240px);
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-left:5px solid #0077cc;
+    border-radius:10px;
+}

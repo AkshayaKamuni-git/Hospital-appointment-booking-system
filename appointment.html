@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Book Appointment</h2>
+
+<form onsubmit="book(event)">
+
+<label>Name</label>
+<input id="pname" required>
+
+<label>Phone</label>
+<input id="phone" required>
+
+<label>Department</label>
+<select id="dept" required>
+<option>Cardiology</option>
+<option>Neurology</option>
+<option>Orthopedics</option>
+<option>Dermatology</option>
+<option>ENT</option>
+<option>General</option>
+</select>
+
+<label>Date</label>
+<input id="date" type="date" required>
+
+<label>Time</label>
+<input id="time" type="time" required>
+
+<label>Problem</label>
+<textarea id="problem"></textarea>
+
+<input type="submit" value="Book">
+
+</form>
+
+</div>
+
+<script>
+function book(e){
+e.preventDefault();
+
+fetch("http://localhost:5000/appointment",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+userEmail:localStorage.getItem("userEmail"),
+patientName:pname.value,
+phone:phone.value,
+department:dept.value,
+date:date.value,
+time:time.value,
+problem:problem.value
+})
+})
+.then(()=>{
+alert("Booked");
+window.location.href="dashboard.html";
+});
+}
+</script>
+
+</body>
+</html>
